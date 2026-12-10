@@ -1,0 +1,372 @@
+{
+  "version": "1.0",
+  "vocabulaire": {
+    "difficultes": [
+      "memorisation",
+      "comprehension",
+      "concentration",
+      "organisation",
+      "application"
+    ],
+    "matieres": [
+      "mathematiques",
+      "informatique",
+      "sciences",
+      "droit",
+      "histoire",
+      "langues",
+      "gestion"
+    ],
+    "habitudes": [
+      "sans_planning",
+      "derniere_minute",
+      "relecture_passive",
+      "distractions"
+    ],
+    "preferences": [
+      "groupe",
+      "visuel",
+      "explication_orale",
+      "seances_courtes"
+    ]
+  },
+  "poids": {
+    "difficulte_principale": 5,
+    "difficulte_secondaire": 3,
+    "matiere": 2,
+    "habitude_preference": 1
+  },
+  "methodes": [
+    {
+      "id": "M01",
+      "nom": "Répétition espacée",
+      "description": "Revoir un même contenu à intervalles croissants (J1, J3, J7, J14).",
+      "utilite": "Freine l'oubli et consolide la mémoire à long terme."
+    },
+    {
+      "id": "M02",
+      "nom": "Rappel actif",
+      "description": "Fermer le cours et restituer de mémoire à l'aide de questions.",
+      "utilite": "Entraîne à retrouver l'information et révèle les lacunes."
+    },
+    {
+      "id": "M03",
+      "nom": "Technique Pomodoro",
+      "description": "Travailler 25 minutes sans interruption puis faire 5 minutes de pause.",
+      "utilite": "Aide à maintenir l'attention et à démarrer la tâche."
+    },
+    {
+      "id": "M04",
+      "nom": "Méthode Feynman",
+      "description": "Expliquer une notion avec des mots simples comme à un débutant, puis combler les trous.",
+      "utilite": "Vérifie la compréhension réelle d'un concept."
+    },
+    {
+      "id": "M05",
+      "nom": "Exercices pratiques",
+      "description": "Résoudre des exercices et des cas, puis corriger ses erreurs.",
+      "utilite": "Apprend à mobiliser la théorie sur des problèmes."
+    },
+    {
+      "id": "M06",
+      "nom": "Cartes mentales",
+      "description": "Organiser les idées autour d'un thème central avec des branches.",
+      "utilite": "Rend visibles la structure du cours et les liens entre notions."
+    },
+    {
+      "id": "M07",
+      "nom": "Révision collaborative",
+      "description": "Réviser en petit groupe : s'interroger et s'expliquer mutuellement.",
+      "utilite": "Confronte les explications et soutient la motivation."
+    }
+  ],
+  "regles": [
+    {
+      "id": "R01",
+      "conditions": [
+        "difficulte:memorisation"
+      ],
+      "conclusion": "propose:M01",
+      "type": "difficulte",
+      "justification": "L'espacement des révisions aide à retenir.",
+      "difficulte": "memorisation"
+    },
+    {
+      "id": "R02",
+      "conditions": [
+        "difficulte:memorisation"
+      ],
+      "conclusion": "propose:M02",
+      "type": "difficulte",
+      "justification": "Se rappeler activement renforce la mémorisation.",
+      "difficulte": "memorisation"
+    },
+    {
+      "id": "R03",
+      "conditions": [
+        "difficulte:concentration"
+      ],
+      "conclusion": "propose:M03",
+      "type": "difficulte",
+      "justification": "Des blocs courts limitent la dispersion.",
+      "difficulte": "concentration"
+    },
+    {
+      "id": "R04",
+      "conditions": [
+        "difficulte:comprehension"
+      ],
+      "conclusion": "propose:M04",
+      "type": "difficulte",
+      "justification": "Reformuler simplement fait apparaître ce qui n'est pas compris.",
+      "difficulte": "comprehension"
+    },
+    {
+      "id": "R05",
+      "conditions": [
+        "difficulte:application"
+      ],
+      "conclusion": "propose:M05",
+      "type": "difficulte",
+      "justification": "On apprend à appliquer en s'exerçant.",
+      "difficulte": "application"
+    },
+    {
+      "id": "R06",
+      "conditions": [
+        "difficulte:organisation"
+      ],
+      "conclusion": "propose:M06",
+      "type": "difficulte",
+      "justification": "La carte donne une vue d'ensemble du programme à réviser.",
+      "difficulte": "organisation"
+    },
+    {
+      "id": "R07",
+      "conditions": [
+        "preference:groupe"
+      ],
+      "conclusion": "propose:M07",
+      "type": "preference",
+      "justification": "L'étudiant préfère travailler en groupe."
+    },
+    {
+      "id": "R08",
+      "conditions": [
+        "matiere:mathematiques",
+        "propose:M05"
+      ],
+      "conclusion": "renforce:M05",
+      "type": "matiere",
+      "justification": "Les mathématiques se travaillent par la résolution."
+    },
+    {
+      "id": "R09",
+      "conditions": [
+        "matiere:informatique",
+        "propose:M05"
+      ],
+      "conclusion": "renforce:M05",
+      "type": "matiere",
+      "justification": "L'informatique demande de pratiquer."
+    },
+    {
+      "id": "R10",
+      "conditions": [
+        "difficulte:organisation"
+      ],
+      "conclusion": "propose:M03",
+      "type": "difficulte",
+      "justification": "Les blocs de temps facilitent la planification.",
+      "difficulte": "organisation"
+    },
+    {
+      "id": "R11",
+      "conditions": [
+        "difficulte:comprehension"
+      ],
+      "conclusion": "propose:M06",
+      "type": "difficulte",
+      "justification": "La carte met en évidence les liens entre concepts.",
+      "difficulte": "comprehension"
+    },
+    {
+      "id": "R12",
+      "conditions": [
+        "difficulte:comprehension",
+        "preference:groupe"
+      ],
+      "conclusion": "propose:M07",
+      "type": "difficulte",
+      "justification": "Les explications entre pairs aident à comprendre.",
+      "difficulte": "comprehension"
+    },
+    {
+      "id": "R13",
+      "conditions": [
+        "difficulte:application",
+        "preference:groupe"
+      ],
+      "conclusion": "propose:M07",
+      "type": "difficulte",
+      "justification": "Résoudre à plusieurs permet de comparer les démarches.",
+      "difficulte": "application"
+    },
+    {
+      "id": "R14",
+      "conditions": [
+        "matiere:sciences",
+        "propose:M05"
+      ],
+      "conclusion": "renforce:M05",
+      "type": "matiere",
+      "justification": "Les sciences exigent des exercices d'application."
+    },
+    {
+      "id": "R15",
+      "conditions": [
+        "matiere:droit",
+        "propose:M02"
+      ],
+      "conclusion": "renforce:M02",
+      "type": "matiere",
+      "justification": "Le droit demande de restituer définitions et textes."
+    },
+    {
+      "id": "R16",
+      "conditions": [
+        "matiere:histoire",
+        "propose:M01"
+      ],
+      "conclusion": "renforce:M01",
+      "type": "matiere",
+      "justification": "Dates et faits se consolident par répétition."
+    },
+    {
+      "id": "R17",
+      "conditions": [
+        "matiere:langues",
+        "propose:M01"
+      ],
+      "conclusion": "renforce:M01",
+      "type": "matiere",
+      "justification": "Le vocabulaire se consolide par répétition."
+    },
+    {
+      "id": "R18",
+      "conditions": [
+        "matiere:gestion",
+        "propose:M06"
+      ],
+      "conclusion": "renforce:M06",
+      "type": "matiere",
+      "justification": "Les notions de gestion se structurent en schémas."
+    },
+    {
+      "id": "D01",
+      "conditions": [
+        "habitude:sans_planning"
+      ],
+      "conclusion": "besoin:structure",
+      "type": "deduction",
+      "justification": "Réviser sans plan révèle un besoin de structure."
+    },
+    {
+      "id": "D02",
+      "conditions": [
+        "habitude:derniere_minute"
+      ],
+      "conclusion": "besoin:etalement",
+      "type": "deduction",
+      "justification": "Réviser à la dernière minute révèle un besoin d'étalement."
+    },
+    {
+      "id": "D03",
+      "conditions": [
+        "habitude:relecture_passive"
+      ],
+      "conclusion": "besoin:activation",
+      "type": "deduction",
+      "justification": "La relecture seule appelle un travail plus actif."
+    },
+    {
+      "id": "D04",
+      "conditions": [
+        "habitude:distractions"
+      ],
+      "conclusion": "besoin:attention",
+      "type": "deduction",
+      "justification": "Les distractions révèlent un besoin d'attention."
+    },
+    {
+      "id": "R19",
+      "conditions": [
+        "besoin:etalement",
+        "propose:M01"
+      ],
+      "conclusion": "renforce:M01",
+      "type": "habitude",
+      "justification": "L'espacement corrige la concentration du travail en fin de période."
+    },
+    {
+      "id": "R20",
+      "conditions": [
+        "besoin:activation",
+        "propose:M02"
+      ],
+      "conclusion": "renforce:M02",
+      "type": "habitude",
+      "justification": "Le rappel actif remplace la relecture passive."
+    },
+    {
+      "id": "R21",
+      "conditions": [
+        "besoin:attention",
+        "propose:M03"
+      ],
+      "conclusion": "renforce:M03",
+      "type": "habitude",
+      "justification": "Le minuteur protège le temps de travail."
+    },
+    {
+      "id": "R22",
+      "conditions": [
+        "besoin:structure",
+        "propose:M06"
+      ],
+      "conclusion": "renforce:M06",
+      "type": "habitude",
+      "justification": "La carte aide à organiser le contenu."
+    },
+    {
+      "id": "R23",
+      "conditions": [
+        "preference:visuel",
+        "propose:M06"
+      ],
+      "conclusion": "renforce:M06",
+      "type": "preference",
+      "justification": "Format visuel apprécié par l'étudiant."
+    },
+    {
+      "id": "R24",
+      "conditions": [
+        "preference:explication_orale",
+        "propose:M04"
+      ],
+      "conclusion": "renforce:M04",
+      "type": "preference",
+      "justification": "L'étudiant aime expliquer à voix haute."
+    },
+    {
+      "id": "R25",
+      "conditions": [
+        "preference:seances_courtes",
+        "propose:M03"
+      ],
+      "conclusion": "renforce:M03",
+      "type": "preference",
+      "justification": "Séances courtes préférées."
+    }
+  ]
+}
